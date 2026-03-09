@@ -1,0 +1,68 @@
+# Web Automation Environment Configuration
+# THE FINAL GOAL: Long-form agentic web automation
+
+# =============================================================================
+# This is the MASTER environment - the end goal of training
+# Requires 150-200+ sequential tool calls using Playwright
+# =============================================================================
+
+# Environment type
+type: agentic
+benchmark: web_automation
+
+# Episode settings - LONG chains
+max_steps: 200           # Up to 200 sequential tool calls
+max_tokens_per_step: 2048
+
+# Tool settings - ALL tools enabled
+enable_web_tools: true
+web_headless: true
+
+allowed_tools:
+  # Standard tools
+  - python
+  - bash
+  - search
+  - read_file
+  - write_file
+  # Playwright web tools
+  - web_navigate
+  - web_click
+  - web_type
+  - web_get_text
+  - web_screenshot
+  - web_wait
+  - web_evaluate
+  - web_select
+  - web_scroll
+  - web_get_attr
+  - web_get_elements
+
+# Sandbox settings
+sandbox_mode: true
+
+# Reward settings
+partial_credit: true      # Reward incremental progress
+efficiency_bonus: 0.05    # Small bonus for efficiency (main focus is completion)
+
+# Difficulty levels within web automation
+difficulty_levels:
+  easy:
+    max_steps: 20
+    tasks: ["web_easy_1", "web_easy_2"]
+
+  medium:
+    max_steps: 50
+    tasks: ["web_medium_1", "web_medium_2", "web_medium_3"]
+
+  hard:
+    max_steps: 100
+    tasks: ["web_hard_1", "web_hard_2", "web_hard_3"]
+
+  expert:
+    max_steps: 150
+    tasks: ["web_expert_1", "web_expert_2"]
+
+  master:
+    max_steps: 200
+    tasks: ["web_master_1", "web_master_2"]

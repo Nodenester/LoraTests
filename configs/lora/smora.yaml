@@ -1,0 +1,28 @@
+# SMoRA Rank-1 LoRA Configuration
+# Research shows 8 of 64 rank-1 experts beats full rank-64
+
+rank: 1
+alpha: 1.0
+dropout: 0.0
+
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# Initialization
+init_method: kaiming  # kaiming, xavier, gaussian, zero
+init_scale: 0.01
+
+# Domain allocation for 10K experts
+domains:
+  locomotion: 0.15
+  manipulation: 0.15
+  games: 0.15
+  coding: 0.20
+  reasoning: 0.20
+  general: 0.15

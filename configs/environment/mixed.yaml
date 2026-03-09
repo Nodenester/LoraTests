@@ -1,0 +1,51 @@
+# Mixed Environment Configuration
+# Combines RL, agentic, and reasoning environments
+
+# RL Environments
+rl_environments:
+  classic_control:
+    - CartPole-v1
+    - Acrobot-v1
+    - MountainCar-v0
+    - Pendulum-v1
+    - LunarLander-v2
+
+  mujoco:
+    - HalfCheetah-v4
+    - Hopper-v4
+    - Ant-v4
+    - Humanoid-v4
+
+  atari:
+    - Pong-v5
+    - Breakout-v5
+    - SpaceInvaders-v5
+
+  craftax:
+    env_type: symbolic
+    num_envs: 4096
+    max_timesteps: 10000
+
+# Agentic/Coding Environments
+agentic_environments:
+  coding:
+    - humaneval
+    - mbpp
+    - swebench_lite
+
+  reasoning:
+    - gsm8k
+    - math
+
+# Environment settings
+num_parallel_envs: 64
+max_episode_steps: 1000
+auto_reset: true
+
+# Reward processing
+reward_scale: 1.0
+reward_clip: null
+
+# EnvPool settings (high-performance vectorized)
+use_envpool: true
+envpool_batch_size: 64

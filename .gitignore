@@ -1,0 +1,16 @@
+__pycache__/
+*.pt
+*.bin
+*.safetensors
+wandb/
+.env
+venv/
+output*/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.pyc
+*.pyo
+checkpoints/
+logs/

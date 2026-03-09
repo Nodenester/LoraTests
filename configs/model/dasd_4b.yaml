@@ -1,0 +1,26 @@
+# DASD-4B-Thinking Model Configuration
+
+model_name_or_path: Alibaba-Apsara/DASD-4B-Thinking
+
+# Quantization
+load_in_4bit: true
+load_in_8bit: false
+bnb_4bit_compute_dtype: bfloat16
+bnb_4bit_quant_type: nf4
+bnb_4bit_use_double_quant: true
+
+# Device allocation
+device_map: auto
+max_memory:
+  0: "14GB"   # RTX 5060 Ti - main model
+  1: "6GB"    # RTX 4060 - overflow
+  cpu: "48GB"
+
+# Model settings
+torch_dtype: auto
+trust_remote_code: true
+use_cache: true
+attn_implementation: sdpa  # or flash_attention_2
+
+# Cache
+cache_dir: ~/.cache/huggingface

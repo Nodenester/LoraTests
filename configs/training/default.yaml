@@ -1,0 +1,148 @@
+# Training Configuration
+# =============================================================================
+# TRAINING PLAN: Foundation -> Tool-Use -> Agentic Mastery -> Web Automation
+# =============================================================================
+
+# Population
+population_size: 10000
+initial_population_size: 1000  # Start smaller, grow over time
+
+# =============================================================================
+# TRAINING PHASES (estimated generations needed)
+# =============================================================================
+#
+# PHASE 1: Foundation (Generations 0-500)
+#   - Curriculum levels: warmup, easy
+#   - Skills: Basic RL patterns, simple reasoning, action-reward learning
+#   - Expected fitness: 0.3 -> 0.6
+#
+# PHASE 2: Intermediate (Generations 500-1500)
+#   - Curriculum levels: easy, medium
+#   - Skills: Continuous control, simple coding (1-5 tool calls)
+#   - Expected fitness: 0.5 -> 0.7
+#
+# PHASE 3: Tool-Use (Generations 1500-3000)
+#   - Curriculum levels: medium, hard, expert
+#   - Skills: Multi-step tool chains (5-50 calls), basic web tasks
+#   - Expected fitness: 0.4 -> 0.6 on hard tasks
+#
+# PHASE 4: Agentic Mastery (Generations 3000-5000)
+#   - Curriculum levels: expert, advanced, master
+#   - Skills: Long chains (50-150 calls), complex web automation
+#   - Expected fitness: 0.35 -> 0.5 on expert tasks
+#
+# PHASE 5: Grandmaster - THE FINAL GOAL (Generations 5000-7000+)
+#   - Curriculum level: grandmaster
+#   - Skills: 150-200+ sequential tool calls, full Playwright web automation
+#   - This is where the model becomes truly capable of long agentic coding
+#
+# =============================================================================
+
+# Evolution settings
+num_generations: 7000  # Full training to grandmaster level
+generation_batch_size: 48
+
+# For quick testing, use these instead:
+# num_generations: 100
+# generation_batch_size: 16
+
+# Evaluation
+eval_episodes: 5
+eval_envs_per_expert: 3
+
+# Router training
+train_router_every: 50  # Generations between router updates
+router_training_steps: 1000
+
+# Curriculum learning
+use_curriculum: true
+curriculum_update_every: 25
+auto_difficulty_adjustment: true
+
+# Checkpointing
+checkpoint_every: 100
+checkpoint_dir: ./checkpoints
+keep_last_n: 5
+save_best: true
+
+# Logging
+log_every: 10
+use_wandb: true
+wandb_project: evo-lora-swarm
+verbose: true
+
+# Early stopping (disabled for full training)
+patience: 1000  # High patience - long tasks need time
+min_generations: 3000  # Don't stop before reaching tool-use phase
+
+# Fitness weights
+fitness_weights:
+  task_performance: 0.6
+  generalization: 0.25
+  efficiency: 0.1
+  novelty: 0.05
+
+# Phase-specific adjustments (auto-applied by trainer)
+phase_configs:
+  foundation:
+    generations: [0, 500]
+    mutation_rate: 0.4  # Higher exploration early
+    crossover_rate: 0.3
+
+  intermediate:
+    generations: [500, 1500]
+    mutation_rate: 0.3
+    crossover_rate: 0.4
+
+  tool_use:
+    generations: [1500, 3000]
+    mutation_rate: 0.25
+    crossover_rate: 0.5
+    # Increase agentic task weight
+    domain_weights:
+      coding: 0.35
+      reasoning: 0.25
+      rl: 0.2
+      web: 0.2
+
+  agentic_mastery:
+    generations: [3000, 5000]
+    mutation_rate: 0.2
+    crossover_rate: 0.5
+    domain_weights:
+      coding: 0.3
+      web: 0.4  # Increase web focus
+      reasoning: 0.2
+      rl: 0.1
+
+  grandmaster:
+    generations: [5000, 7000]
+    mutation_rate: 0.15  # Lower mutation, refine existing experts
+    crossover_rate: 0.6
+    domain_weights:
+      web: 0.6  # HEAVY focus on web automation - THE GOAL
+      coding: 0.3
+      reasoning: 0.1
+
+# =============================================================================
+# QUICK START OPTIONS
+# =============================================================================
+#
+# For testing (run first to verify setup):
+#   num_generations: 50
+#   population_size: 100
+#   checkpoint_every: 10
+#
+# For overnight run (~12-18 hours):
+#   num_generations: 1000
+#   population_size: 5000
+#
+# For weekend run (~2-3 days):
+#   num_generations: 3000
+#   population_size: 10000
+#
+# For full training (~5-7 days):
+#   num_generations: 7000
+#   population_size: 10000
+#
+# =============================================================================

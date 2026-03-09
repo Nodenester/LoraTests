@@ -1,0 +1,42 @@
+# CMA-ES Evolution Configuration
+
+# Population settings
+population_size: 10000
+batch_size: 48  # Experts per GPU batch
+
+# Evolution parameters
+num_generations: 5000
+elite_ratio: 0.1
+mutation_rate: 0.3
+crossover_rate: 0.5
+
+# CMA-ES specific
+sigma0: 0.5  # Initial step size
+weight_bounds: [-10.0, 10.0]
+enable_restarts: true
+restart_threshold: 1e-8
+
+# Subspace optimization
+use_subspace: true
+subspace_dim: 100
+
+# Hybrid with genetic operators
+genetic_fraction: 0.3
+
+# Selection
+tournament_size: 7
+niche_radius: 0.1
+
+# Adaptive parameters
+adaptive_mutation: true
+mutation_decay: 0.995
+min_mutation_rate: 0.01
+
+# PBT (Population Based Training)
+pbt_enabled: true
+pbt_interval: 25
+pbt_exploit_fraction: 0.2
+
+# Diversity maintenance
+novelty_weight: 0.05
+behavior_archive_size: 1000

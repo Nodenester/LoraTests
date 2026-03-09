@@ -1,0 +1,43 @@
+# Hierarchical Router Configuration
+# 3-level routing: Domain -> Task -> Expert
+
+# Architecture
+hidden_size: 2048  # Match base model
+num_experts: 10000
+top_k: 8  # Experts selected per token
+
+# Level 1: Domain routing
+num_domains: 6  # locomotion, manipulation, games, coding, reasoning, general
+domain_hidden_dim: 256
+
+# Level 2: Task routing
+tasks_per_domain: 20
+task_hidden_dim: 256
+
+# Level 3: Expert routing
+experts_per_task: 100  # 6 * 20 * ~83 = 10000
+expert_hidden_dim: 128
+
+# Routing strategy
+use_soft_routing: true
+temperature: 1.0
+
+# Load balancing
+load_balance_loss_weight: 0.01
+capacity_factor: 1.25
+
+# Specialization
+domain_specialization_weight: 0.1
+
+# Router network
+router_hidden_dim: 512
+router_num_layers: 2
+router_dropout: 0.1
+
+# Caching
+use_routing_cache: true
+cache_size: 1024
+
+# Training
+router_lr: 1e-4
+router_weight_decay: 0.01

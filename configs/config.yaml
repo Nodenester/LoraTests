@@ -1,0 +1,44 @@
+# Main Configuration for Evolutionary LoRA Swarm
+# Uses Hydra for configuration management
+
+defaults:
+  - model: dasd_4b
+  - lora: smora_rank1
+  - evolution: cmaes
+  - environment: mixed
+  - router: hierarchical
+  - training: default
+  - _self_
+
+# Project settings
+project_name: evo_lora_swarm
+experiment_name: ${now:%Y%m%d_%H%M%S}
+
+# Output directories
+output_dir: ./outputs/${experiment_name}
+checkpoint_dir: ${output_dir}/checkpoints
+log_dir: ${output_dir}/logs
+
+# Hardware
+hardware:
+  primary_device: cuda:0
+  secondary_device: cuda:1
+  num_workers: 4
+
+# Logging
+logging:
+  level: INFO
+  use_wandb: true
+  wandb_project: evo-lora-swarm
+  log_every: 10
+
+# Seed for reproducibility
+seed: 42
+
+# Hydra settings
+hydra:
+  run:
+    dir: ${output_dir}
+  sweep:
+    dir: ./multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}
